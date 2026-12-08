@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-brainstorming-efficiency
+agent-teams-support
 
 ## Roadmap
 
@@ -24,7 +24,7 @@ Tests: `test_brainstorming_plan_split.py`
 
 ### task-done-test-result — Fix task-done to record test outcome properly
 
-Status: planned
+Status: done
 
 Acceptance:
 - task-done ledger records pass/fail outcome, not duration_ms as result
