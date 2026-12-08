@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# task-done - Record task completion in the ledger
+# Usage: task-done <plan-name> <task-number> [<base-commit>] -- <command>
+set -uo pipefail
+
+PLAN_NAME="${1:-}"
+TASK_NUM="${2:-}"
+BASE_COMMIT="${3:-}"
+shift 3
+
+# Collect remaining args as the command
+COMMAND=("$@")
+
+if [[ -z "$PLAN_NAME" || -z "$TASK_NUM" || ${#COMMAND[@]} -eq 0 ]]; then
+    echo "Usage: task-done <plan-name> <task-number> [<base-commit>] -- <command>" >&2
+    exit 1
+fi
+
+# Find the -- separator; everything after it is the command
+separator_idx=-1
+for i in "${!COMMAND[@]}"; do
+    if [[ "${COMMAND[$i]}" == "--" ]]; then
+        separator_idx=$i
+        break
+    fi
+done
+
+if [[ $separator_idx -eq -1 ]]; then
+    echo "Usage: task-done <plan-name> <task-number> [<base-commit>] -- <command>" >&2
+    exit 1
+fi
+
+command_args=("${COMMAND[@]:$((separator_idx + 1))}")
+command_before_marker="${COMMAND[@]:0:$separator_idx}"
+
+# Extract log file path
+LOG_FILE=""
+if [[ -f "task-${TASK_NUM}.log" ]]; then
+    LOG_FILE="task-${TASK_NUM}.log"
+elif [[ -f "../task-${TASK_NUM}.log" ]]; then
+    LOG_FILE="../task-${TASK_NUM}.log"
+else
+    for f in *.log; do
+        [[ "$f" == "task-"*"".log ]] && { LOG_FILE="$f"; break; }
+    done
+fi
+
+# Run the command and capture exit status
+# Run the command; if LOG_FILE is set, redirect output there
+EXIT_STATUS=0
+if [[ -n "$LOG_FILE" ]]; then
+    "$command_before_marker" "${command_args[@]}" > "$LOG_FILE" 2>&1 || EXIT_STATUS=$?
+else
+    set +e
+    "${command_args[@]}"
+    EXIT_STATUS=$?
+    set -e
+fi
+
+# Determine pass/fail from exit status
+if [[ $EXIT_STATUS -eq 0 ]]; then
+    RESULT="pass"
+else
+    RESULT="fail"
+fi
+
+# Generate the ledger line
+if [[ -n "$LOG_FILE" && -f "$LOG_FILE" ]]; then
+    # Try to extract test summary from log
+    TEST_SUMMARY=""
+    if grep -q '# pass [0-9]' "$LOG_FILE" 2>/dev/null; then
+        TEST_SUMMARY=$(grep '# pass [0-9]' "$LOG_FILE" | tail -1)
+    elif grep -q '# fail [0-9]' "$LOG_FILE" 2>/dev/null; then
+        TEST_SUMMARY=$(grep '# fail [0-9]' "$LOG_FILE" | tail -1)
+    fi
+
+    if [[ -n "$TEST_SUMMARY" ]]; then
+        LEDGER_LINE="Task $TASK_NUM: complete (commits $BASE_COMMIT, tests: $command_before_marker → $TEST_SUMMARY)"
+    else
+        LEDGER_LINE="Task $TASK_NUM: complete (commits $BASE_COMMIT, tests: $command_before_marker → $RESULT)"
+    fi
+else
+    LEDGER_LINE="Task $TASK_NUM: complete (commits $BASE_COMMIT, tests: $command_before_marker → $RESULT)"
+fi
+
+echo "$LEDGER_LINE"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "brainstorming-efficiency",
+  "current_feature": "agent-teams-support",
   "features": [
     {
       "id": "brainstorming-efficiency",
@@ -24,7 +24,7 @@
     {
       "id": "task-done-test-result",
       "title": "Fix task-done to record test outcome properly",
-      "status": "planned",
+      "status": "done",
       "acceptance": [
         "task-done ledger records pass/fail outcome, not duration_ms as result",
         "For node --test, the result distinguishes passing from failing runs",
