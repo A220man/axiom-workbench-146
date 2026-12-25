@@ -37,7 +37,7 @@ Tests: `test_task_done_outcome.py`
 
 ### agent-teams-support — Add agent teams skill detection and adaptation
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Skill detects CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 setting

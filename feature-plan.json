@@ -41,7 +41,7 @@
     {
       "id": "agent-teams-support",
       "title": "Add agent teams skill detection and adaptation",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Skill detects CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 setting",
         "Team-aware adaptations for existing skills",
