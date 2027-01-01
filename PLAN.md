@@ -37,14 +37,14 @@ Tests: `test_task_done_outcome.py`
 
 ### agent-teams-support — Add agent teams skill detection and adaptation
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Skill detects CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 setting
 - Team-aware adaptations for existing skills
 - New agent-teams skill with team creation/management guidance
 
-Implementation: `New skill: skills/agent-teams/SKILL.md`, `Detection utility for team context`
+Implementation: `New skill: skills/agent-teams/SKILL.md`, `Detection utility for team context`, `Test: test_agent_teams_detection.py`
 
 Tests: `test_agent_teams_detection.py`
 
