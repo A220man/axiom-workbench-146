@@ -41,7 +41,7 @@
     {
       "id": "agent-teams-support",
       "title": "Add agent teams skill detection and adaptation",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Skill detects CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 setting",
         "Team-aware adaptations for existing skills",
@@ -49,7 +49,8 @@
       ],
       "implementation": [
         "New skill: skills/agent-teams/SKILL.md",
-        "Detection utility for team context"
+        "Detection utility for team context",
+        "Test: test_agent_teams_detection.py"
       ],
       "tests": [
         "test_agent_teams_detection.py"
